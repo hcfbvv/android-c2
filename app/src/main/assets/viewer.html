@@ -1,0 +1,10 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>مذكرة الرياضيات</title>
+<style>body{margin:0;background:#525659;font-family:Arial}#pages{padding:8px}canvas{display:block;margin:8px auto;max-width:100%;box-shadow:0 2px 6px rgba(0,0,0,.4);background:#fff}#loading{color:#fff;text-align:center;padding:20px}</style>
+<script src="pdfjs/pdf.min.js"></script></head><body>
+<div id="loading">جارٍ تحميل المذكرة...</div><div id="pages"></div>
+<script>
+pdfjsLib.GlobalWorkerOptions.workerSrc='pdfjs/pdf.worker.min.js';
+const L=document.getElementById('loading'),P=document.getElementById('pages');
+pdfjsLib.getDocument('booklet.pdf').promise.then(pdf=>{L.style.display='none';for(let i=1;i<=pdf.numPages;i++)pdf.getPage(i).then(p=>{const v=p.getViewport({scale:1.5});const c=document.createElement('canvas');c.width=v.width;c.height=v.height;P.appendChild(c);p.render({canvasContext:c.getContext('2d'),viewport:v});});}).catch(e=>L.textContent='خطأ: '+e.message);
+</script></body></html>
