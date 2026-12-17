@@ -16,8 +16,8 @@ jobs:
           gradle-version: '8.7'
       - name: Prepare SDK
         run: |
-          echo "sdk.dir=$ANDROID_HOME" > android-c2/app/local.properties
           echo "sdk.dir=$ANDROID_HOME" > local.properties
+          echo "sdk.dir=$ANDROID_HOME" > app/local.properties
           ls $ANDROID_HOME
       - name: Build APK
         run: |
